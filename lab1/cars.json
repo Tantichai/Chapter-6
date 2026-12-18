@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "name": "Toyota Camry",
+        "price": "25,000 USD",
+        "image": "https://www.9carthai.com/wp-content/uploads/2023/10/2025-Toyota-Camry-by-Q-CARS-02.jpg",
+        "description": "A reliable and comfortable sedan."
+    },
+    {
+        "id": 2,
+        "name": "Honda Accord",
+        "price": "24,000 USD",
+        "image": "https://scontent.fbkk5-7.fna.fbcdn.net/v/t39.30808-6/466344229_944759624339561_5865321149167173565_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=KmkVOAX4m_MQ7kNvgGWnT7n&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_gid=A3pMOTgZ11y3eu3bpUaM1-P&oh=00_AYCE-Kx0BhIZb1fIp5I-kgZSVt1-or5Dvs7imNEzmg-M-g&oe=676399B8",
+        "description": "A sporty and efficient compact car."
+    },
+    {
+        "id": 3,
+        "name": "Ford F-150",
+        "price": "30,000 USD",
+        "image": "https://www.cnet.com/a/img/resize/4116d5671792ddf63f6fa03a9652579deecaaaf5/hub/2021/05/18/47a70d7c-46dc-439f-a061-fe7b10a95eed/2022-ford-f-150-lightning-promo-image-studio-01.jpg?auto=webp&fit=crop&height=675&width=1200",
+        "description": "A powerful and versatile pickup truck."
+    },
+    {
+        "id": 4,
+        "name": "BMW 3 Series",
+        "price": "40,000 USD",
+        "image": "https://www.motortrend.com/files/66561935bb02510008d7d245/2025-bmw-3-series-sedan-13.jpeg?w=768&width=768&q=75&format=webp",
+        "description": "A luxury car with excellent performance."
+    },
+    {
+        "id": 5,
+        "name": "Porsche 911 GT3 RS",
+        "price": "758,552 USD",
+        "image": "https://www.headlightmag.com/hlmwp/wp-content/uploads/2022/08/Porsche-911-GT3-RS_Ext_02.jpg",
+        "description": "An innovative hybrid vehicle with advanced features."
+    }
+]

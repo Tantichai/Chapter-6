@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TensorFlow.js Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+</head>
+<body>
+    <h1>TensorFlow.js Image Classification Test</h1>
+    <input type="file" id="imageUploader" accept="image/*" />
+    <div id="result">
+        <p>Upload an image to classify.</p>
+    </div>
+    <img id="uploadedImage" style="max-width: 300px; display: none;" alt="Uploaded Preview" />
+
+    <script>
+        const imageUploader = document.getElementById('imageUploader');
+        const resultDiv = document.getElementById('result');
+        const uploadedImage = document.getElementById('uploadedImage');
+
+        async function loadModel() {
+            // Load the MobileNet model from TensorFlow.js
+            console.log("Loading model...");
+            const model = await tf.loadGraphModel('https://tfhub.dev/google/tfjs-model/imagenet/mobilenet_v2_100_224/classification/3/default/1', { fromTFHub: true });
+            console.log("Model loaded.");
+            return model;
+        }
+
+        async function classifyImage(model, imgElement) {
+            // Preprocess the image
+            const tensor = tf.browser.fromPixels(imgElement)
+                .resizeNearestNeighbor([224, 224]) // MobileNet expects 224x224
+                .toFloat()
+                .div(tf.scalar(255.0))
+                .expandDims(); // Add batch dimension
+
+            // Perform classification
+            const predictions = await model.predict(tensor).data();
+            const topPrediction = Array.from(predictions)
+                .map((prob, index) => ({ index, prob }))
+                .sort((a, b) => b.prob - a.prob)[0]; // Get the top prediction
+
+            // Display the result
+            const labels = await fetch('https://storage.googleapis.com/download.tensorflow.org/data/imagenet_class_index.json')
+                .then(res => res.json());
+            const label = labels[topPrediction.index][1]; // Get the label name
+
+            resultDiv.innerHTML = `
+                <p>Prediction: <strong>${label}</strong></p>
+                <p>Confidence: ${(topPrediction.prob * 100).toFixed(2)}%</p>
+            `;
+        }
+
+        async function main() {
+            const model = await loadModel();
+
+            imageUploader.addEventListener('change', async (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedImage.src = e.target.result;
+                    uploadedImage.style.display = "block";
+                    uploadedImage.onload = () => classifyImage(model, uploadedImage);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        main();
+    </script>
+</body>
+</html>

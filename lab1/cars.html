@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Marketplace</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        header {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px;
+        }
+        .car-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 15px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .car-card .details {
+            padding: 15px;
+        }
+        .car-card .details h3 {
+            margin: 0;
+            color: #333;
+        }
+        .car-card .details p {
+            color: #666;
+            margin: 5px 0;
+        }
+        .car-card .details .price {
+            color: #e67e22;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Car Marketplace</h1>
+    </header>
+    <div class="container" id="car-container"></div>
+
+    <script>
+    fetch('cars.json')
+        .then(response => response.json())
+        .then(cars => {
+            const container = document.getElementById('car-container');
+
+            cars.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.classList.add('car-card');
+
+                carCard.innerHTML = `
+                    <img src="${car.image}" alt="${car.name}">
+                    <div class="details">
+                        <h3>${car.name}</h3>
+                        <p>${car.description}</p>
+                        <p class="price">${car.price}</p>
+                    </div>
+                `;
+
+                container.appendChild(carCard);
+            });
+        })
+        .catch(error => console.error('Error loading car data:', error));
+    </script>
+</body>
+</html>
